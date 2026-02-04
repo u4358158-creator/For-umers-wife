@@ -1,0 +1,81 @@
+index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Pareshay</title>
+    <style>
+        body {
+            background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e);
+            color: white;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+        .container { z-index: 10; padding: 20px; }
+        h1 { font-size: 3.5rem; margin-bottom: 10px; color: #ff85a2; text-shadow: 0 0 10px rgba(255,133,162,0.5); }
+        p { font-size: 1.2rem; opacity: 0.9; }
+        .buttons { margin-top: 30px; position: relative; height: 100px; width: 100%; }
+        button {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        #yesBtn { background: #ff4d6d; color: white; }
+        #noBtn { background: #ffffff; color: #333; position: absolute; transition: 0.1s ease; }
+        .heart { position: absolute; color: #ff4d6d; font-size: 20px; animation: float 4s linear infinite; top: -20px; }
+        @keyframes float { to { transform: translateY(110vh) rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <div class="container" id="main-content">
+        <h1>Will you be my Valentine, Pareshay? ❤️</h1>
+        <p>Come on, I know you want to...</p>
+        <div class="buttons">
+            <button id="yesBtn" onclick="celebrate()">YES!!!</button>
+            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">No</button>
+        </div>
+    </div>
+    <audio id="bgMusic" src="music.mp3"></audio>
+    <script>
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+        function celebrate() {
+            const music = document.getElementById('bgMusic');
+            music.play().catch(e => console.log("Music needs interaction first"));
+            document.getElementById('main-content').innerHTML = `
+                <h1 style="color: #ffb703;">Yay! You said Yes! 💖</h1>
+                <h2 style="font-size: 2rem;">I love youu so much, Pareshay</h2>
+                <p style="font-size: 1.5rem; font-style: italic;">You are the prettiest woman in the world ✨</p>
+                <div style="font-size: 80px; margin-top: 20px;">💍🌹✨</div>
+            `;
+            setInterval(createHeart, 300);
+        }
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 4000);
+        }
+    </script>
+</body>
+</html>
